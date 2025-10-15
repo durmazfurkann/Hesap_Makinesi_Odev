@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp4.StandardCalculatorPage"
+             Title="Standart Hesap Makinesi"
+             BackgroundColor="AntiqueWhite">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- ResourceDictionary: daha kompakt buton boyutları -->
+            <Style x:Key="BaseButtonStyle" TargetType="Button">
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="32" />
+                <Setter Property="HeightRequest" Value="64" />
+                <Setter Property="WidthRequest" Value="64" />
+                <Setter Property="HorizontalOptions" Value="Center" />
+                <Setter Property="VerticalOptions" Value="Center" />
+            </Style>
+
+            <Style x:Key="NumberButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="BackgroundColor" Value="#393E46" />
+                <Setter Property="TextColor" Value="#EEEEEE" />
+            </Style>
+
+            <Style x:Key="OperatorButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="BackgroundColor" Value="#00ADB5" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+            <Style x:Key="SpecialFunctionButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+                <Setter Property="BackgroundColor" Value="#F8B400" />
+                <Setter Property="TextColor" Value="#232526" />
+                <Setter Property="FontSize" Value="22" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="20">
+        <!-- Sonuç ve işlem alanı kartı -->
+        <Border Grid.Row="0" BackgroundColor="#222831" Padding="20">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#000" Offset="2,2" Opacity="0.3" Radius="8" />
+            </Border.Shadow>
+
+            <VerticalStackLayout>
+                <Label x:Name="OperationLabel"
+                       FontSize="22"
+                       TextColor="#00ADB5"
+                       HorizontalTextAlignment="End"
+                       Margin="0,0,0,4"/>
+                <Label x:Name="ResultLabel"
+                       Text="0"
+                       FontSize="48"
+                       FontAttributes="Bold"
+                       TextColor="#EEEEEE"
+                       HorizontalTextAlignment="End"
+                       LineBreakMode="NoWrap"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Butonlar alanı: daha sıkı aralık ve Grid ile dolma -->
+        <Grid Grid.Row="1" RowSpacing="8" ColumnSpacing="8"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+              ColumnDefinitions="*,*,*,*">
+            <!-- 1. satır -->
+            <Button Grid.Row="0" Grid.Column="0" Text="C" Clicked="OnClearClicked" Style="{StaticResource SpecialFunctionButtonStyle}" Margin="0"/>
+            <Button Grid.Row="0" Grid.Column="1" Text="±" Clicked="OnPlusMinusClicked" Style="{StaticResource SpecialFunctionButtonStyle}" Margin="0"/>
+            <Button Grid.Row="0" Grid.Column="2" Text="%" Clicked="OnPercentageClicked" Style="{StaticResource SpecialFunctionButtonStyle}" Margin="0"/>
+            <Button Grid.Row="0" Grid.Column="3" Text="÷" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}" Margin="0"/>
+
+            <!-- 2. satır -->
+            <Button Grid.Row="1" Grid.Column="0" Text="7" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="1" Grid.Column="1" Text="8" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="1" Grid.Column="2" Text="9" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="1" Grid.Column="3" Text="x" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+
+            <!-- 3. satır -->
+            <Button Grid.Row="2" Grid.Column="0" Text="4" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="2" Grid.Column="1" Text="5" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="2" Grid.Column="2" Text="6" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="2" Grid.Column="3" Text="-" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+
+            <!-- 4. satır -->
+            <Button Grid.Row="3" Grid.Column="0" Text="1" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="3" Grid.Column="1" Text="2" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="3" Grid.Column="2" Text="3" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}"/>
+            <Button Grid.Row="3" Grid.Column="3" Text="+" Clicked="OnOperatorClicked" Style="{StaticResource OperatorButtonStyle}"/>
+
+            <!-- 5. satır: 0 butonu iki sütun kaplasın ve genişlesin -->
+            <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Text="0" Clicked="OnNumberClicked" Style="{StaticResource NumberButtonStyle}" HorizontalOptions="FillAndExpand" Margin="0"/>
+            <Button Grid.Row="4" Grid.Column="2" Text="," Clicked="OnCommaClicked" Style="{StaticResource NumberButtonStyle}" Margin="0"/>
+            <Button Grid.Row="4" Grid.Column="3" Text="=" Clicked="OnCalculateClicked" Style="{StaticResource OperatorButtonStyle}" Margin="0"/>
+        </Grid>
+    </Grid>
+</ContentPage>
